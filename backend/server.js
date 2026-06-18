@@ -20,7 +20,7 @@ app.get("/api/health", (req, res) => {
   });
 });
 
-app.use("/api/interview", interviewRoutes);
+app.use("/api/consultation", interviewRoutes);
 app.use("/api/consultation", interviewRoutes);
 
 app.listen(config.port, () => {
