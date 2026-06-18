@@ -1,0 +1,27 @@
+version: "3.8"
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3030:3000"
+    environment:
+      - NODE_ENV=development
+      - FRONTEND_ORIGIN=http://localhost:5050
+    env_file:
+      - backend/.env
+    volumes:
+      - ./backend/src:/app/src
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    ports:
+      - "5050:5173"
+    environment:
+      - VITE_API_BASE_URL=http://localhost:3030
+    depends_on:
+      - backend
