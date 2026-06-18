@@ -14,7 +14,9 @@ function validateOptIn(req, res) {
   }
 
   if (optIn === "no") {
-    res.status(400).json({ error: "Opt-in you have chosen not to participate." });
+    res
+      .status(400)
+      .json({ error: "Opt-in you have chosen not to participate." });
     return null;
   }
 
@@ -26,7 +28,7 @@ function validateOptIn(req, res) {
   return optIn;
 }
 
-export function startMockConsultation(req, res) {
+export function handleStartConsultation(req, res) {
   const optIn = validateOptIn(req, res);
 
   if (!optIn) {

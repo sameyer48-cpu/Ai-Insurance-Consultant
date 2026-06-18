@@ -165,6 +165,7 @@ describe("Post/ api/consultation", () => {
   });
 
   // Note: More tests for conversation flow and edge cases can be added here as needed
+
   describe("Full consultation flow", () => {
     test("Can have a multi-turn conversation", async () => {
       const start = await request(app)
@@ -173,7 +174,7 @@ describe("Post/ api/consultation", () => {
 
       expect(start.status).toBe(200);
       let messages = start.body.allMessages;
-
+      // Simulate a multi-turn conversation with 2 user responses and consultant replies Eventhogh typically need min 5 for app but only 2 are needed for testing.
       for (let index = 0; index < 2; index++) {
         const response = await request(app)
           .post("/api/consultation/respond")

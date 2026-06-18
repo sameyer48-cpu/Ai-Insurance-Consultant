@@ -1,7 +1,7 @@
 import { config } from "./src/config/env.js";
 import express from "express";
 import cors from "cors";
-import interviewRoutes from "./src/routes/aiConsultationRoutes.js";
+import consultationRoutes from "./src/routes/aiConsultationRoutes.js";
 
 const app = express();
 
@@ -20,8 +20,7 @@ app.get("/api/health", (req, res) => {
   });
 });
 
-app.use("/api/consultation", interviewRoutes);
-app.use("/api/consultation", interviewRoutes);
+app.use("/api/consultation", consultationRoutes);
 
 app.listen(config.port, () => {
   console.log(`Mission 4 backend running on http://localhost:${config.port}`);

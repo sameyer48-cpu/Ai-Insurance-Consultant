@@ -1,12 +1,12 @@
 import { Router } from "express";
 import {
-  startMockConsultation,
+  handleStartConsultation,
   respondToConsultation,
 } from "../controllers/aiConsultationController.js";
 
 const router = Router();
 
-router.post("/start", startMockConsultation);
+router.post("/start", handleStartConsultation);
 router.post("/respond", respondToConsultation);
 
 export default router;

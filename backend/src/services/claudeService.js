@@ -1,9 +1,9 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { config } from "../config/env.js";
-import { buildInterviewPrompt as buildaiConsultationPrompt } from "../prompts/aiConsultantPrompt.js";
+import { buildConsultantPrompt } from "../prompts/aiConsultantPrompt.js";
 
 const anthropic = config.anthropicApiKey
-  ? new Anthropic(config.anthropicApiKey)
+  ? new Anthropic({ apiKey: config.anthropicApiKey })
   : null;
 
 // Extracts plain text content from Claude API response
@@ -18,9 +18,8 @@ function extractText(response) {
 // Parses Claude's text response into a structured object
 function parseClaudeResponse(text) {
   const cleanedText = text
-    .replace(/^```json/i, "")
-    .replace(/^```/i, "")
-    .replace(/```$/i, "")
+    .replace(/^```(?:json)?\s*/i, "")
+    .replace(/\s*```$/i, "")
     .trim();
 
   try {
@@ -63,7 +62,7 @@ export async function generateConsultationResponse({
   }
 
   try {
-    const prompt = buildaiConsultationPrompt({
+    const prompt = buildConsultantPrompt({
       allMessages,
       answeredRequiredQuestions,
       answeredQuestionCount,
